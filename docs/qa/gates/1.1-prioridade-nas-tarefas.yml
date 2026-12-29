@@ -1,0 +1,61 @@
+schema: 1
+story: '1.1'
+story_title: 'Prioridade nas tarefas'
+gate: PASS
+status_reason: 'Os 5 ACs estão implementados e verificados, e npm test passa (13/13). Restam três pontos de severidade baixa, nenhum bloqueante.'
+reviewer: 'Vera (Test Architect)'
+updated: '2026-12-29'
+expires: '2027-01-12'
+
+top_issues:
+  - id: 'REL-001'
+    severity: low
+    finding: 'adicionar() devolve a referência interna: mudar prioridade no objeto retornado altera a lista sem passar por alterarPrioridade. Comportamento anterior à story, agora estendido ao campo prioridade.'
+    suggested_action: 'Devolver { ...tarefa } em src/tarefas.ts:23 e cobrir com teste.'
+    suggested_owner: dev
+  - id: 'TEST-001'
+    severity: low
+    finding: 'Nenhum teste verifica que alterarPrioridade() devolve uma cópia. O comportamento atual está correto.'
+    suggested_action: 'Adicionar teste que altera o retorno e confere que a lista não muda.'
+    suggested_owner: dev
+  - id: 'TEST-002'
+    severity: low
+    finding: 'Nenhum teste verifica que pendentes() sai ordenado por prioridade, efeito previsto nas Dev Notes. O comportamento atual está correto.'
+    suggested_action: 'Adicionar teste de ordenação para pendentes().'
+    suggested_owner: dev
+
+waiver: { active: false }
+
+quality_score: 100
+
+evidence:
+  tests_reviewed: 13
+  risks_identified: 3
+  trace:
+    ac_covered: [1, 2, 3, 4, 5]
+    ac_gaps: []
+  coderabbit: 'Não executado nesta revisão: a chamada ao CLI exigia aprovação e não foi autorizada na sessão.'
+
+nfr_validation:
+  security:
+    status: PASS
+    notes: 'Código em memória, sem I/O, autenticação ou dependências novas.'
+  performance:
+    status: PASS
+    notes: 'listar() copia e ordena a cada chamada, O(n log n); adequado para uma lista em memória.'
+  reliability:
+    status: PASS
+    notes: 'Id inexistente lança o erro especificado e a ordem de criação é preservada. Ver REL-001 (baixa).'
+  maintainability:
+    status: PASS
+    notes: 'Peso explícito e tipado com Record<Prioridade, number>; alterarPrioridade segue o padrão de concluir.'
+
+recommendations:
+  immediate: []
+  future:
+    - action: 'Devolver cópia em adicionar()'
+      refs: ['src/tarefas.ts:23']
+    - action: 'Testar a cópia devolvida por alterarPrioridade() e a ordenação de pendentes()'
+      refs: ['test/tarefas.test.ts']
+    - action: 'Validar a prioridade em runtime se a entrada passar a vir de fora do TypeScript (fora do escopo desta story)'
+      refs: ['src/tarefas.ts']
