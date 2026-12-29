@@ -32,3 +32,11 @@ test("listar devolve cópias: mudar o retorno não altera a lista", () => {
   lista.listar()[0].titulo = "Alterado";
   assert.equal(lista.listar()[0].titulo, "Original");
 });
+
+test("concluidas lista só as tarefas concluídas", () => {
+  const lista = new ListaDeTarefas();
+  const a = lista.adicionar("A");
+  lista.adicionar("B");
+  lista.concluir(a.id);
+  assert.deepEqual(lista.concluidas().map((x) => x.titulo), ["A"]);
+});

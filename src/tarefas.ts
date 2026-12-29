@@ -26,6 +26,10 @@ export class ListaDeTarefas {
     return this.listar().filter((t) => !t.concluida);
   }
 
+  concluidas(): Tarefa[] {
+    return this.listar().filter((t) => t.concluida);
+  }
+
   concluir(id: number): Tarefa {
     const tarefa = this.#tarefas.find((t) => t.id === id);
     if (!tarefa) throw new Error(`Tarefa ${id} não encontrada`);
